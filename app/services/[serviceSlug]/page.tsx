@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { use, useState, useMemo } from 'react';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { MapPin, Clock, Shield, Star, Search, CheckCircle, ArrowRight, ChevronDown, Award, Users, CreditCard, Sparkles } from 'lucide-react';
@@ -183,7 +183,8 @@ const serviceContent: Record<string, { intro: string[]; benefits: { title: strin
   },
 };
 
-export default function ServicePage({ params }: { params: { serviceSlug: string } }) {
+export default function ServicePage({ params: paramsPromise }: { params: Promise<{ serviceSlug: string }> }) {
+  const params = use(paramsPromise);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [showLocations, setShowLocations] = useState(false);

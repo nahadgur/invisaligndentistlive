@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { use, useState } from 'react';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { MapPin, ArrowRight, CheckCircle, Clock, Shield, Star } from 'lucide-react';
@@ -17,7 +17,8 @@ import { PricingSection } from '@/components/PricingSection';
 import { NearbyAreasGrid } from '@/components/NearbyAreasGrid';
 import { Testimonials } from '@/components/Testimonials';
 
-export default function CityPage({ params }: { params: { city: string } }) {
+export default function CityPage({ params: paramsPromise }: { params: Promise<{ city: string }> }) {
+  const params = use(paramsPromise);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const cityName = getCityBySlug(params.city);
   if (!cityName) notFound();
